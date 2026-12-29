@@ -1,0 +1,81 @@
+<resources>
+    <string name="app_name">واجهة التلفزيون</string>
+    <string name="greeting">يا هلا</string>
+    <string name="choose_app">اختيار تطبيق</string>
+    <string name="more">المزيد</string>
+    <string name="selected_hint">%1$s محدد · اضغط موافق للفتح</string>
+    <string name="about">حول</string>
+    <string name="launcher_settings">إعدادات الواجهة</string>
+    <string name="device_settings">إعدادات التلفزيون</string>
+    <string name="back">رجوع</string>
+    <string name="youtube">يوتيوب</string>
+    <string name="official_live">● البث الرسمي</string>
+    <string name="open_youtube">فتح يوتيوب</string>
+    <string name="opening_live">جارٍ فتح البث الرسمي…</string>
+    <string name="live_unverified">تعذر التحقق من البث الآن. سيتم فتح القناة الرسمية.</string>
+    <string name="youtube_unavailable">تطبيق يوتيوب غير متاح</string>
+    <string name="app_unavailable">التطبيق غير مثبت أو غير متاح</string>
+    <string name="launch_failed">تعذر فتح التطبيق</string>
+    <string name="about_data">الطقس: Open-Meteo.com\nCC BY 4.0 · https://creativecommons.org/licenses/by/4.0/\nالبحث عن المدن: GeoNames عبر Open-Meteo\n\nمواقيت الصلاة: تقويم أم القرى (كاكست)\nwww.ummulqura.org.sa\n\nالبث الرسمي يفتح في تطبيق يوتيوب.</string>
+    <string name="all_apps">كل التطبيقات</string>
+    <string name="app_count">%1$d تطبيقًا</string>
+    <string name="waiting_prayers">مواقيت الصلاة\nبانتظار الاتصال</string>
+    <string name="prayer_location">مواقيت الصلاة · %1$s</string>
+    <string name="tomorrow_prefix">غدًا · </string>
+    <string name="prayer_now">حان وقت الصلاة</string>
+    <string name="in_minutes">بعد %1$s دقيقة</string>
+    <string name="in_hours">بعد %1$s س %2$s د</string>
+    <string name="prayer_unavailable">تعذر عرض المواقيت</string>
+    <string name="weather_waiting">طقس %1$s · بانتظار الاتصال</string>
+    <string name="weather_unavailable">بيانات الطقس غير متاحة</string>
+    <string name="weather_range">العظمى %1$s° · الصغرى %2$s°</string>
+    <string name="today">اليوم</string>
+    <string name="cached_data">بيانات محفوظة · %1$s</string>
+    <string name="home_setup">اختر تطبيقاتك وعناصر الواجهة من المزيد ← إعدادات الواجهة</string>
+    <string name="enabled">مفعّل</string>
+    <string name="disabled">متوقف</string>
+    <string name="tile_number">مربع التطبيق %1$d</string>
+    <string name="location">مدينة الطقس والصلاة</string>
+    <string name="not_configured">لم يتم الإعداد</string>
+    <string name="weather_widget">الطقس وتوقعات الأسبوع</string>
+    <string name="prayer_widget">مواقيت الصلاة</string>
+    <string name="youtube_shortcuts">عرض الاختصارات عند فتح يوتيوب</string>
+    <string name="live_favourites">مفضلة البث الرسمي</string>
+    <string name="selected_count">تم اختيار %1$d</string>
+    <string name="clear_location">إزالة المدينة المحفوظة</string>
+    <string name="clear_location_hint">إزالة المدينة المحفوظة وإيقاف عرض الطقس ومواقيت الصلاة.</string>
+    <string name="remove_shortcut">ترك هذا المربع فارغًا</string>
+    <string name="select_city_first">اختر المدينة أولًا، ثم فعّل هذا العنصر.</string>
+    <string name="city_hint">أدخل اسم مدينة (حرفان على الأقل)</string>
+    <string name="search">بحث</string>
+    <string name="searching">جارٍ البحث عن المدن…</string>
+    <string name="search_failed">تعذر البحث عن المدن. تحقق من الاتصال وحاول مجددًا.</string>
+    <string name="no_cities">لا توجد مدن مطابقة. جرّب كتابة الاسم بطريقة أخرى.</string>
+    <string name="weather_clear">صحو</string>
+    <string name="weather_partial">غائم جزئيًا</string>
+    <string name="weather_cloudy">غائم</string>
+    <string name="weather_fog">ضباب</string>
+    <string name="weather_thunder">عواصف رعدية</string>
+    <string name="weather_snow">ثلوج</string>
+    <string name="weather_rain">أمطار</string>
+    <string name="weather_generic">الطقس</string>
+    <string-array name="prayer_names">
+        <item>الفجر</item>
+        <item>الظهر</item>
+        <item>العصر</item>
+        <item>المغرب</item>
+        <item>العشاء</item>
+    </string-array>
+    <string-array name="live_names">
+        <item>الحرم المكي</item>
+        <item>المسجد النبوي</item>
+        <item>العربية</item>
+        <item>الإخبارية</item>
+    </string-array>
+    <string-array name="live_owners">
+        <item>قناة القرآن الكريم السعودية</item>
+        <item>قناة السنة النبوية السعودية</item>
+        <item>قناة العربية</item>
+        <item>قناة الإخبارية السعودية</item>
+    </string-array>
+</resources>

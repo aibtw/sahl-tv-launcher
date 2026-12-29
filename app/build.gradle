@@ -1,0 +1,18 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'home.tv.majlis'
+    compileSdk 36
+    buildFeatures { buildConfig true }
+    defaultConfig {
+        applicationId 'home.tv.majlis'
+        minSdk 26
+        targetSdk 34
+        versionCode 5
+        versionName '0.2.2'
+        testInstrumentationRunner 'android.test.InstrumentationTestRunner'
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    buildTypes { debug { debuggable true }; release { minifyEnabled false } }
+    lint { abortOnError true }
+}
+dependencies { testImplementation 'junit:junit:4.13.2' }
