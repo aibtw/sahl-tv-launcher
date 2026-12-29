@@ -2,9 +2,27 @@
 
 # Sahl TV Launcher
 
-A small Android TV home screen with an Arabic interface, a dim sand/olive palette and Najdi-inspired triangular bands. No recommendation feed or advertisements in the launcher.
+Sahl is an Arabic home screen for Android TV and Google TV. Pin three apps, add optional prayer times and weather, and navigate with the remote. A thick olive outline shows which tile **OK** will open. The fourth tile, **المزيد (More)**, always leads to the full app list and settings. Sahl shows no ads or recommendation feed.
 
-Three app tiles are chosen by the user. A fourth, permanent **More / المزيد** tile lists installed applications and provides **Launcher settings / إعدادات الواجهة**, **TV settings / إعدادات التلفزيون**, and About. There are no required destination apps, predefined personal app choices or bundled camera integrations.
+## Table of contents
+
+- **Explore** · [Screenshots](#screenshots) · [First use](#first-use-and-preferences) · [Remote](#remote) · [Prayer times and weather](#prayer-times-and-weather)
+- **Set up** · [Compatibility](#platform-and-tested-device) · [Build](#build) · [Install](#install-on-a-streamer) · [Home button](#home-button-workaround) · [Restore Home](#restore-the-previous-home-app)
+- **Project** · [Configuration](#local-configuration-and-publication) · [Development](docs/DEVELOPMENT.md) · [License](#license)
+
+## Screenshots
+
+![Arabic home screen with YouTube selected, Play Games, Play Store, More, a seven-day forecast and five prayer times with Isha highlighted](docs/screenshots/home.png)
+
+*Home with both widgets enabled. The next prayer is highlighted on the right. The forecast runs from right to left.*
+
+| YouTube shortcuts | More |
+| --- | --- |
+| [![Four official live channels and a button to open YouTube](docs/screenshots/youtube.png)](docs/screenshots/youtube.png) | [![App grid with separate buttons for Sahl settings and Android TV settings](docs/screenshots/more.png)](docs/screenshots/more.png) |
+| **Launcher settings** | **First use** |
+| [![Settings for the three app tiles, the selected city and the weather widget](docs/screenshots/settings.png)](docs/screenshots/settings.png) | [![Three empty slots with the first slot selected and More in the lower left](docs/screenshots/first-use.png)](docs/screenshots/first-use.png) |
+
+These screenshots show Sahl 0.2.2 rendered on a Google TV Streamer in an isolated demo. The demo uses Riyadh for the widgets and a sample set of apps. Select any thumbnail to open it at full size.
 
 ## First use and preferences
 
@@ -23,7 +41,7 @@ More discovers enabled apps with TV or regular launch activities whenever opened
 
 This is an **Android TV launcher / home-screen replacement**. Google TV is built on Android TV OS; the app is not inherently limited to Google hardware. Only the Google TV Streamer (4K) has been physically tested so far.
 
-The launcher declares Android 8.0+ (API 26). Pinned applications have their own independent requirements. The Home-button workaround is specific to the tested Streamer firmware, not a universal Android TV installation procedure.
+The launcher declares Android 8.0+ (API 26). Pinned applications have their own independent requirements. On the tested Streamer, pressing Home still opened Google TV after selecting Sahl. See the [Home button workaround](#home-button-workaround) if this happens on your Streamer.
 
 - [Compatibility and platform limits](docs/COMPATIBILITY.md)
 - [Exact tested device, firmware, security patch, display and app versions](docs/TESTED_DEVICE.md)
@@ -34,7 +52,7 @@ The launcher declares Android 8.0+ (API 26). Pinned applications have their own 
 - Arrows move the clear outlined focus; OK opens the selected item.
 - Back returns from YouTube shortcuts or More to the four home tiles.
 - Home returns here from other apps after this launcher is selected as the Home app.
-- More includes separate launcher and TV settings buttons. Microphone and media buttons continue to be handled by Android and the active app.
+- In **المزيد (More)**, choose **إعدادات الواجهة** to change Sahl or **إعدادات التلفزيون** to open Android TV settings. Microphone and media buttons continue to be handled by Android and the active app.
 
 ## Prayer times and weather
 
@@ -65,33 +83,56 @@ Developer-tool tests: `python3 -m unittest discover -s tools -p 'test_*.py'`.
 
 ## Install on a Streamer
 
-Enable Developer options and wireless debugging. Pair from this computer using the pairing address/code shown by the TV; the pairing port and connection port are different.
+Enable Developer options and Wireless debugging on the TV. Replace the address and port placeholders with the values shown on the TV. Pairing and connecting use different ports.
 
 ```bash
-.tools/android-sdk/platform-tools/adb pair TV_IP:PAIRING_PORT
-.tools/android-sdk/platform-tools/adb connect TV_IP:CONNECTION_PORT
+export PATH="$PWD/.tools/android-sdk/platform-tools:$PATH"
+adb pair TV_IP:PAIRING_PORT
+adb connect TV_IP:CONNECTION_PORT
+adb -s TV_IP:CONNECTION_PORT shell getprop ro.product.model
+```
+
+Use the exact model printed above in place of `EXACT_MODEL`. To try Sahl while keeping your current Home app, run this command.
+
+```bash
+python3 tools/deploy.py --device TV_IP:CONNECTION_PORT --expected-model "EXACT_MODEL" --install-only
+```
+
+To make Sahl the default, run the installer without `--install-only`. It checks the model, saves the previous Home app in `.private/deployment.json`, installs Sahl and asks Android to select it. Keep the rollback file on this computer.
+
+```bash
 python3 tools/deploy.py --device TV_IP:CONNECTION_PORT --expected-model "EXACT_MODEL"
 ```
 
-The installer verifies the explicitly supplied model (or `ADB_EXPECTED_MODEL` from `.env`), installs the APK, records the previous Home component privately, selects Sahl TV Launcher as Home and presses Home. Check the exact model using `adb shell getprop ro.product.model`. No device address or model is preselected in the public example.
+After installation, open another app and press **Home** on the remote. If Sahl appears, setup is complete.
 
-Some Google TV firmware gives Google's Home and recovery-Home activities higher priority even after normal Home selection. This Streamer required the explicit fallback below:
+## Home button workaround
+
+On the [tested Google TV Streamer firmware](docs/COMPATIBILITY.md#home-button-installation), Android accepted Sahl as the default but still gave priority to Google's home screen and its backup Home app. The remote sends the usual Home command. The workaround changes which app Android opens.
+
+**Use this only if normal selection fails on a Google TV Streamer.** The installer checks the model and tries normal selection first. If Android still chooses the stock launcher, the installer saves the original package states and disables two packages for Android user 0.
+
+| Package | What becomes unavailable |
+| --- | --- |
+| `com.google.android.apps.tv.launcherx` | Google's home screen and recommendation feed |
+| `com.google.android.tungsten.setupwraith` | Google's backup Home handler |
+
+Both packages and their data remain installed. You can still reach Android TV settings through **المزيد → إعدادات التلفزيون**. Keep ADB available in case Sahl fails to open. [Restore the previous Home app](#restore-the-previous-home-app) before uninstalling Sahl.
 
 ```bash
-python3 tools/deploy.py --device TV_IP:CONNECTION_PORT --expected-model "EXACT_MODEL" --replace-stock-home
+python3 tools/deploy.py --device TV_IP:CONNECTION_PORT --expected-model "Google TV Streamer" --replace-stock-home
 ```
 
-This disables `com.google.android.apps.tv.launcherx` and `com.google.android.tungsten.setupwraith` **for user 0**, after recording their original enabled states. Both packages and their data stay installed. Google's stock Home, recommendations and recovery-Home behavior remain unavailable until restored. Android's ADB shell does not permit disabling these activities individually. The fallback is opt-in and verified only on Google TV Streamer. It does not disable TV settings or other applications. If Home selection fails, the tool attempts to restore the original state. If wireless ADB disconnects during this operation, reconnect before verification or rollback.
+## Restore the previous Home app
 
-To install and open without changing Home, add `--install-only`.
-
-To restore the previous Home app:
+Reconnect ADB if needed. From the same project folder, run the following command. The installer checks that the saved rollback file matches the device, restores the packages to their previous states and selects the previous Home app.
 
 ```bash
 python3 tools/deploy.py --device TV_IP:CONNECTION_PORT --expected-model "EXACT_MODEL" --restore-home
 ```
 
-The equivalent manual recovery for this Streamer's original default states is:
+<details>
+<summary>Manual recovery for the tested Streamer with both packages originally in their default state</summary>
 
 ```bash
 adb -s TV_IP:CONNECTION_PORT shell pm default-state --user 0 com.google.android.apps.tv.launcherx
@@ -100,15 +141,17 @@ adb -s TV_IP:CONNECTION_PORT shell cmd package set-home-activity --user 0 com.go
 adb -s TV_IP:CONNECTION_PORT shell input keyevent KEYCODE_HOME
 ```
 
-If the TV is offline, wake it and reconnect ADB first. The installer keeps device-specific rollback data in ignored `.private/deployment.json`; preserve that file locally.
+</details>
 
-Updates preserve saved launcher preferences when installed with `-r` and the original signing key. Uninstalling or clearing app data resets personal preferences. Updates use the same install command and original signing key. Keep `.private/android-user/debug.keystore` securely: a fresh checkout creates a different development key and cannot update an installed APK signed with the old one. Do not uninstall to solve a key mismatch without understanding the effect on preferences.
+### Updates
+
+Run the installer with `--install-only` to update Sahl without changing Home. Keep the original signing key in `.private/android-user/debug.keystore` secure. A fresh checkout creates a different key and cannot update the existing APK. Uninstalling or clearing app data removes your preferences.
 
 See [Development](docs/DEVELOPMENT.md) for architecture, dependencies, official-channel verification and limitations. `AGENTS.md` contains maintenance constraints.
 
 ## Local configuration and publication
 
-Copy `.env.example` to `.env` for optional developer-only toolchain/cache paths and the target ADB endpoint/expected model. Values are literal `KEY=value` entries; no shell expansion or execution. Process environment overrides the file. Real values belong only in ignored `.env`; signing keys, rollback files and screenshots belong in ignored `.private/` or `qa/`. Keep the original signing key outside public distribution.
+Copy `.env.example` to `.env` for optional developer-only toolchain/cache paths and the target ADB endpoint/expected model. Values are literal `KEY=value` entries; no shell expansion or execution. Process environment overrides the file. Real values belong only in ignored `.env`; signing keys, rollback files and private screenshots belong in ignored `.private/` or `qa/`. Keep the original signing key outside public distribution.
 
 Public source has no personal default app packages or city coordinates. SDK versions, provider endpoints, the verified channel catalogue, fixed display conventions, theme design and the stable application ID are implementation constants. See [configuration architecture](docs/CONFIGURATION.md) and [publication checks](docs/PUBLISHING.md).
 
